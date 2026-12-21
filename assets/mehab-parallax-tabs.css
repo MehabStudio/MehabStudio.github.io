@@ -16,3 +16,16 @@
 .mehab-px{will-change:transform}
 html{scroll-padding-top:150px}
 @media(prefers-reduced-motion:reduce){.mehab-tabs a{transition:none}}
+
+/* Mehab premium readability fix 2026-12-21 */
+body{font-size:clamp(18px,2.8vw,20px)!important;line-height:2!important}
+p,li,summary,label{font-size:clamp(18px,2.7vw,20px)!important;line-height:2!important}
+h1,h2,h3,h4,.font-display{font-family:'Lalezar',Tahoma,sans-serif!important;letter-spacing:0!important}
+h2{font-size:clamp(2.4rem,7.5vw,3.9rem)!important;line-height:1.35!important}
+h3{font-size:clamp(1.8rem,5.5vw,2.4rem)!important;line-height:1.45!important}
+.text-xs,.text-sm{font-size:clamp(15px,2.4vw,17px)!important;line-height:1.9!important}
+.mehab-tabs a{font-size:clamp(17px,4.4vw,19px)!important;padding:12px 20px!important}
+.mehab-service-copy{max-width:980px;margin:36px auto;padding:34px 24px;border:1px solid rgba(212,175,55,.45);border-radius:28px;background:linear-gradient(145deg,rgba(42,33,16,.72),rgba(10,9,7,.92));box-shadow:0 24px 60px rgba(0,0,0,.45);color:#f7ecd0;font-family:Vazirmatn,Tahoma,sans-serif}
+.mehab-service-copy h2{font-family:'Lalezar',Tahoma,sans-serif;color:#f6d365;text-align:center;margin:0 0 16px}
+.mehab-service-copy p{font-size:clamp(19px,3vw,22px)!important;line-height:2.1!important;text-align:justify}
+.mehab-service-copy ul{font-size:clamp(18px,2.8vw,21px);line-height:2.1;padding-inline-start:24px}
