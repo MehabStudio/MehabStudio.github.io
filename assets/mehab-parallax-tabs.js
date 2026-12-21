@@ -1,0 +1,31 @@
+(function(){
+ if(window.__mehabPx)return;window.__mehabPx=1;
+ var tabs=[["خانه","#top"],["خدمات","#design"],["نمونه‌کارها","#work"],["قیمت‌ها","#pricing"],["درباره مِهاب","#about"],["پرسش‌ها","#faq"],["ثبت سفارش","#order"]];
+ var nav=document.createElement("nav");nav.className="mehab-tabs";nav.setAttribute("aria-label","تب‌های سایت مِهاب");
+ tabs.forEach(function(t){var a=document.createElement("a");a.href=t[1];a.textContent=t[0];nav.appendChild(a)});
+ document.body.appendChild(nav);
+ var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ var imgs=[].slice.call(document.querySelectorAll("main img, section img"));
+ imgs.forEach(function(im,i){im.classList.add("mehab-px");im.dataset.depth=(i%3+1)});
+ var emblem=document.querySelector('img[alt*="لوگوی"]');
+ var ticking=false;
+ function update(){
+   ticking=false;
+   var y=scrollY,h=document.documentElement.scrollHeight-innerHeight,p=h>0?y/h:0;
+   if(!reduced){
+     imgs.forEach(function(im){
+       var r=im.getBoundingClientRect();
+       if(r.bottom<0||r.top>innerHeight)return;
+       var off=(r.top+r.height/2-innerHeight/2)/innerHeight;
+       im.style.transform="translateY("+(off*-18*im.dataset.depth)+"px) scale(1.06)";
+     });
+     if(emblem)emblem.style.transform="rotateY("+(p*720)+"deg)";
+   }
+   var cur="#top";
+   tabs.forEach(function(t){var el=document.querySelector(t[1]);if(el&&el.getBoundingClientRect().top<innerHeight*.45)cur=t[1]});
+   nav.querySelectorAll("a").forEach(function(a){a.classList.toggle("active",a.getAttribute("href")===cur)});
+ }
+ addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+ addEventListener("resize",update);update();
+})();
+(function(){var s=document.createElement("style");s.id="mehab-larger-fonts";s.textContent="\n/* Mehab larger fonts \u2014 headings notably larger, body more readable */\nbody{font-size:clamp(17px,2.6vw,19px);line-height:1.9}\np,li,summary,label,input,textarea,select,button{font-size:clamp(16.5px,2.5vw,18.5px)!important;line-height:1.9}\nh1{font-size:clamp(2.7rem,9vw,4.9rem)!important;line-height:1.3!important;overflow-wrap:break-word}\nh2{font-size:clamp(2.25rem,7.5vw,3.7rem)!important;line-height:1.35!important;overflow-wrap:break-word}\nh3{font-size:clamp(1.55rem,5vw,2.15rem)!important;line-height:1.45!important;overflow-wrap:break-word}\nh4{font-size:clamp(1.35rem,4.5vw,1.75rem)!important;line-height:1.5!important}\n.font-display{font-size:clamp(2.1rem,7vw,3.5rem)!important;line-height:1.35!important}\n.mehab-tabs a{font-size:clamp(15px,4vw,17px)!important}\n.mehab-extra .price{font-size:clamp(1.25rem,4.5vw,1.6rem)!important}\n";document.head.appendChild(s);})();
