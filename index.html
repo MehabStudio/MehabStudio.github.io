@@ -14,7 +14,16 @@ a{color:inherit;text-decoration:none}
 header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:linear-gradient(rgba(13,10,8,.92),rgba(13,10,8,0))}
 .brand{font-size:22px;font-weight:bold;color:var(--gold2)}
 .brand small{font-size:12px;letter-spacing:3px;color:var(--muted)}
-nav{display:flex;gap:16px;font-size:14px;color:var(--muted)}
+nav{display:none}
+.tabs{position:fixed;top:58px;inset-inline:0;z-index:49;display:flex;gap:8px;overflow-x:auto;padding:8px 14px;scrollbar-width:none;background:linear-gradient(rgba(13,10,8,.9),rgba(13,10,8,.55));backdrop-filter:blur(8px)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--muted);background:rgba(23,18,8,.85)}
+.tabs a.active{color:#14100a;background:linear-gradient(135deg,var(--gold2),var(--gold));border-color:var(--gold);font-weight:bold}
+details.card{text-align:right}
+details.card summary{cursor:pointer;color:var(--gold2);font-weight:bold}
+details.card p{margin-top:8px}
+.price{font-size:22px;color:var(--gold2);font-weight:bold;margin:8px 0}
+section{scroll-margin-top:120px}
 .scene{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:110px 20px 70px;overflow:hidden}
 .layer{position:absolute;inset:-12% 0;pointer-events:none;will-change:transform}
 .layer svg{width:100%;height:100%}
@@ -43,16 +52,18 @@ h2{font-size:clamp(26px,6vw,44px);line-height:1.5;color:var(--gold2);margin-bott
 .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s ease}
 .reveal.on{opacity:1;transform:none}
 footer{padding:44px 20px;text-align:center;color:var(--muted);border-top:1px solid var(--line);font-size:14px}
-@media (max-width:640px){nav{display:none}.scene{padding-top:90px}}
+@media (max-width:640px){.scene{padding-top:130px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.layer,.coin{transform:none!important}}
 </style>
 </head>
 <body>
 <header>
   <div class="brand">مِهاب <small>MEHAB</small></div>
-  <nav><a href="#services">خدمات</a><a href="#transform">تحول برند</a><a href="#steps">مسیر سفارش</a><a href="#order">ثبت سفارش</a></nav>
 </header>
-<section class="scene" data-scene>
+<nav class="tabs" aria-label="بخش‌های سایت">
+  <a href="#home">خانه</a><a href="#services">خدمات</a><a href="#works">نمونه‌کارها</a><a href="#prices">قیمت‌ها</a><a href="#about">درباره مِهاب</a><a href="#faq">پرسش‌های پرتکرار</a><a href="#order">ثبت سفارش</a>
+</nav>
+<section class="scene" id="home" data-scene>
   <div class="layer glow" data-depth="0.15"></div>
   <div class="layer" data-depth="0.35"><svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#d4af37" stroke-opacity=".35" stroke-width="2"><path d="M200 700 V320 Q200 120 500 60 Q800 120 800 320 V700"/><path d="M280 700 V340 Q280 180 500 130 Q720 180 720 340 V700"/><path d="M360 700 V370 Q360 240 500 205 Q640 240 640 370 V700"/></g></svg></div>
   <div class="layer" data-depth="0.6"><svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#f1d27a"><circle cx="150" cy="180" r="3" opacity=".7"/><circle cx="850" cy="140" r="2.5" opacity=".6"/><circle cx="760" cy="420" r="3" opacity=".5"/><circle cx="230" cy="460" r="2" opacity=".6"/><circle cx="500" cy="90" r="2.5" opacity=".8"/><circle cx="90" cy="360" r="2" opacity=".5"/><circle cx="920" cy="330" r="2" opacity=".6"/></g></svg></div>
@@ -106,6 +117,57 @@ footer{padding:44px 20px;text-align:center;color:var(--muted);border-top:1px sol
     </div>
   </div>
 </section>
+
+<section class="scene" id="works" data-scene>
+  <div class="layer glow" data-depth="0.2"></div>
+  <div class="layer" data-depth="0.45"><svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#d4af37" stroke-opacity=".25" stroke-width="1.5"><rect x="180" y="140" width="640" height="420" rx="24"/><rect x="250" y="200" width="500" height="300" rx="18"/></g></svg></div>
+  <div class="content">
+    <div class="kicker reveal">نمونه‌کارها</div>
+    <h2 class="reveal">کاری که دیده می‌شود، نه فقط گفته می‌شود</h2>
+    <div class="grid">
+      <article class="card reveal"><h3>موشن یلدا کافه پناباد</h3><p>موشن‌گرافی عمودی با نام طلاکوب کافه، موسیقی سنتی و امضای پرمیوم؛ آماده انتشار در پیج.</p></article>
+      <article class="card reveal"><h3>لوگوهای سه‌بعدی</h3><p>شش صحنه اختصاصی برای شش شغل؛ کافه، دندان‌پزشکی، ساختمان، سالن زیبایی، باشگاه و رستوران.</p></article>
+      <article class="card reveal"><h3>چیدمان مجازی</h3><p>قبل و بعد سه فضا و ویدیوی معرفی ملک؛ اتاق خالی به فضای قابل فروش تبدیل شد.</p></article>
+      <article class="card reveal"><h3>ویدیوی تاریخ ایران</h3><p>قسمت‌های مستند عمودی با صحنه اختصاصی هر جمله، نقشه قلمرو تاریخی و گویندگی فارسی دقیق.</p></article>
+    </div>
+  </div>
+</section>
+<section class="scene" id="prices" data-scene>
+  <div class="layer glow" data-depth="0.15"></div>
+  <div class="content">
+    <div class="kicker reveal">قیمت‌ها</div>
+    <h2 class="reveal">شروع شفاف، برآورد نهایی با بریف شما</h2>
+    <p class="lead reveal">همه قیمت‌ها «شروع از» و قابل مذاکره‌اند؛ عدد نهایی بعد از دیدن حجم و جزئیات پروژه اعلام می‌شود.</p>
+    <div class="grid">
+      <article class="card reveal"><h3>ویدیو و موشن سینمایی</h3><div class="price">شروع از ۹۰۰ هزار تومان</div><p>تیزر کوتاه عمودی با حرکت دوربین و زیرنویس پرمیوم.</p></article>
+      <article class="card reveal"><h3>موشن لوگو</h3><div class="price">شروع از ۹۰۰ هزار تومان</div><p>لوگوی سه‌بعدی متحرک برای ابتدای ویدیو و پیج.</p></article>
+      <article class="card reveal"><h3>چیدمان مجازی</h3><div class="price">شروع از ۵۰۰ هزار تومان</div><p>برای عکس اول فضا؛ اتاق‌های بعدی با تخفیف پکیجی.</p></article>
+      <article class="card reveal"><h3>گویندگی فارسی</h3><div class="price">شروع از ۱۵۰ هزار تومان</div><p>برای دقیقه اول؛ مستند، تبلیغاتی و تاریخی.</p></article>
+    </div>
+  </div>
+</section>
+<section class="scene" id="about" data-scene>
+  <div class="layer glow" data-depth="0.2"></div>
+  <div class="layer" data-depth="0.4"><svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#d4af37" stroke-opacity=".3" stroke-width="2"><path d="M200 700 V320 Q200 120 500 60 Q800 120 800 320 V700"/></g></svg></div>
+  <div class="content">
+    <div class="kicker reveal">درباره مِهاب</div>
+    <h2 class="reveal">استودیوی تک‌نفره، استاندارد چندنفره</h2>
+    <p class="lead reveal">مِهاب Mehab استودیوی طراحی و ویدیو برای برندهایی است که مشتری‌شان کیفیت را می‌فهمد. هر پروژه از صفر و فقط برای همان برند ساخته می‌شود؛ نه قالب آماده، نه خروجی تکراری. طراحی، موشن، گویندگی و وب‌سایت زیر یک سقف و با یک زبان بصری تحویل داده می‌شود.</p>
+  </div>
+</section>
+<section class="scene" id="faq" data-scene>
+  <div class="layer glow" data-depth="0.15"></div>
+  <div class="content">
+    <div class="kicker reveal">پرسش‌های پرتکرار</div>
+    <h2 class="reveal">قبل از سفارش بدانید</h2>
+    <div class="grid">
+      <details class="card reveal"><summary>تحویل چقدر طول می‌کشد؟</summary><p>بسته به حجم پروژه؛ زمان دقیق بعد از بریف و قبل از شروع اعلام می‌شود و همان مبنای تحویل است.</p></details>
+      <details class="card reveal"><summary>اصلاح هم دارید؟</summary><p>بله؛ بعد از اتود و تأیید جهت طراحی، اصلاح روی همان مسیر انجام می‌شود تا خروجی دقیقاً برند شما باشد.</p></details>
+      <details class="card reveal"><summary>فایل نهایی چه فرمتی است؟</summary><p>نسخه آماده انتشار برای پیج و استوری، به‌همراه فایل باکیفیت برای چاپ یا آرشیو برند.</p></details>
+      <details class="card reveal"><summary>قیمت نهایی چطور مشخص می‌شود؟</summary><p>قیمت‌های این صفحه شروع از و قابل مذاکره‌اند؛ بعد از بررسی بریف، برآورد نهایی شفاف اعلام می‌شود.</p></details>
+    </div>
+  </div>
+</section>
 <section class="scene" id="order" data-scene>
   <div class="layer glow" data-depth="0.15"></div>
   <div class="layer" data-depth="0.4"><svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#d4af37" stroke-opacity=".35" stroke-width="2"><path d="M300 700 V360 Q300 200 500 160 Q700 200 700 360 V700"/></g></svg></div>
@@ -146,6 +208,17 @@ footer{padding:44px 20px;text-align:center;color:var(--muted);border-top:1px sol
     entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("on"); io.unobserve(e.target); } });
   }, {threshold:0.18});
   document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  var tabLinks = Array.prototype.slice.call(document.querySelectorAll(".tabs a"));
+  var tabIo = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        tabLinks.forEach(function(a){ a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id); });
+      }
+    });
+  }, {rootMargin:"-40% 0px -55% 0px"});
+  ["home","services","works","prices","about","faq","order"].forEach(function(id){
+    var el = document.getElementById(id); if(el) tabIo.observe(el);
+  });
 })();
 </script>
 </body>
