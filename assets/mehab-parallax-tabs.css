@@ -1,0 +1,15 @@
+/* Mehab parallax + tabs layer — additive only, original design untouched */
+.mehab-tabs{position:fixed;inset-inline:0;bottom:14px;z-index:60;display:flex;gap:6px;justify-content:flex-start;overflow-x:auto;padding:8px 10px;margin:0 auto;max-width:min(96vw,860px);border-radius:999px;background:rgba(12,10,8,.78);backdrop-filter:blur(14px);border:1px solid rgba(212,175,55,.45);box-shadow:0 18px 50px rgba(0,0,0,.5);scrollbar-width:none}
+.mehab-tabs::-webkit-scrollbar{display:none}
+.mehab-tabs a{flex:0 0 auto;color:#f3e5c3;text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:.3s;white-space:nowrap}
+.mehab-tabs a:hover,.mehab-tabs a.active{background:linear-gradient(135deg,#b8860b,#f6d365);color:#171106;font-weight:700}
+@media(min-width:1024px){.mehab-tabs{bottom:auto;top:76px}}
+.mehab-extra{max-width:1100px;margin:0 auto;padding:72px 20px 30px;color:inherit}
+.mehab-extra h2{font-size:clamp(28px,5vw,44px);margin:0 0 14px}
+.mehab-extra .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:22px}
+.mehab-extra .card{border:1px solid rgba(212,175,55,.35);border-radius:20px;padding:22px;background:rgba(255,255,255,.03)}
+.mehab-extra .price{font-size:22px;color:#f6d365;font-weight:800}
+.mehab-extra details{border:1px solid rgba(212,175,55,.3);border-radius:16px;padding:16px 18px;margin-top:12px;background:rgba(255,255,255,.02)}
+.mehab-extra summary{cursor:pointer;font-weight:700}
+.mehab-px{will-change:transform}
+@media(prefers-reduced-motion:reduce){.mehab-tabs a{transition:none}}
