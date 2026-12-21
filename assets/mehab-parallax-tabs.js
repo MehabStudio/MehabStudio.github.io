@@ -4,6 +4,7 @@
  var nav=document.createElement("nav");nav.className="mehab-tabs";nav.setAttribute("aria-label","تب‌های سایت مِهاب");
  tabs.forEach(function(t){var a=document.createElement("a");a.href=t[1];a.textContent=t[0];nav.appendChild(a)});
  document.body.appendChild(nav);
+ nav.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;var id=a.getAttribute("href");var el=document.querySelector(id);if(!el)return;e.preventDefault();var y=el.getBoundingClientRect().top+scrollY-148;scrollTo({top:Math.max(0,y),behavior:"smooth"});history.replaceState(null,"",id);});
  var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
  var imgs=[].slice.call(document.querySelectorAll("main img, section img"));
  imgs.forEach(function(im,i){im.classList.add("mehab-px");im.dataset.depth=(i%3+1)});
