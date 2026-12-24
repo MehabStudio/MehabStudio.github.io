@@ -29,3 +29,8 @@ h3{font-size:clamp(1.8rem,5.5vw,2.4rem)!important;line-height:1.45!important}
 .mehab-service-copy h2{font-family:'Lalezar',Tahoma,sans-serif;color:#f6d365;text-align:center;margin:0 0 16px}
 .mehab-service-copy p{font-size:clamp(19px,3vw,22px)!important;line-height:2.1!important;text-align:justify}
 .mehab-service-copy ul{font-size:clamp(18px,2.8vw,21px);line-height:2.1;padding-inline-start:24px}
+
+/* Pill nav clear of all text 2026-12-24: empty band at very top, pill inside it, static */
+body{padding-top:82px}
+.mehab-tabs{top:12px}
+@media(min-width:1024px){body{padding-top:88px}.mehab-tabs{top:14px}}
