@@ -36,3 +36,8 @@ body{padding-top:82px}
 @media(min-width:1024px){body{padding-top:88px}.mehab-tabs{top:14px}}
 
 .mehab-soon-badge{display:inline-block;vertical-align:middle;background:#facc15;color:#171106;font-size:15px;font-weight:800;line-height:1;padding:6px 12px;border-radius:999px;margin-inline-start:8px}
+
+/* pricing/about reachable static sections 2026-12-24 */
+#pricing-ssr,#about-ssr{display:none!important}
+#mehab-static-sections{display:block;position:relative;z-index:1;background:#0b0b0f;color:#f7ecd0}
+#mehab-static-sections .mehab-extra{display:block;visibility:visible;opacity:1;scroll-margin-top:100px}
