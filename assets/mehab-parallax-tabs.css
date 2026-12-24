@@ -1,5 +1,5 @@
 /* Mehab tabs v3 — elegant dark-gold pill under header, mobile-first */
-.mehab-tabs{position:fixed;top:78px;inset-inline:0;z-index:55;display:flex;gap:4px;justify-content:flex-start;overflow-x:auto;padding:6px;margin:0 auto;width:fit-content;max-width:94vw;border-radius:999px;background:linear-gradient(180deg,rgba(28,22,14,.92),rgba(12,10,8,.92));backdrop-filter:blur(16px);border:1px solid rgba(212,175,55,.55);box-shadow:0 14px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(246,211,101,.25);scrollbar-width:none;font-family:'Lalezar',Tahoma,sans-serif}
+.mehab-tabs{position:absolute;top:78px;inset-inline:0;z-index:55;display:flex;gap:4px;justify-content:flex-start;overflow-x:auto;padding:6px;margin:0 auto;width:fit-content;max-width:94vw;border-radius:999px;background:linear-gradient(180deg,rgba(28,22,14,.92),rgba(12,10,8,.92));backdrop-filter:blur(16px);border:1px solid rgba(212,175,55,.55);box-shadow:0 14px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(246,211,101,.25);scrollbar-width:none;font-family:'Lalezar',Tahoma,sans-serif}
 .mehab-tabs::-webkit-scrollbar{display:none}
 .mehab-tabs a{flex:0 0 auto;color:#f3e5c3;text-decoration:none;font-size:15px;line-height:1;padding:10px 16px;border-radius:999px;white-space:nowrap;transition:background .25s,color .25s,transform .25s}
 .mehab-tabs a:hover{color:#f6d365}
