@@ -34,3 +34,5 @@ h3{font-size:clamp(1.8rem,5.5vw,2.4rem)!important;line-height:1.45!important}
 body{padding-top:82px}
 .mehab-tabs{top:12px}
 @media(min-width:1024px){body{padding-top:88px}.mehab-tabs{top:14px}}
+
+.mehab-soon-badge{display:inline-block;vertical-align:middle;background:#facc15;color:#171106;font-size:15px;font-weight:800;line-height:1;padding:6px 12px;border-radius:999px;margin-inline-start:8px}
