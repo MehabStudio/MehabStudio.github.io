@@ -346,3 +346,16 @@ h1.mehab-heading-shine,h2.mehab-heading-shine,h3.mehab-heading-shine,h4.mehab-he
 /* Cream-white headings with narrow gold sweep balance 2026-12-25 */
 h1 *,h2 *,h3 *,h4 *{-webkit-text-fill-color:transparent!important;color:transparent!important}
 header .mehab-brand>span small{-webkit-text-fill-color:#c9b98d!important;color:#c9b98d!important}
+
+
+/* Homepage service tabs: remove stray icon, larger balanced image 2026-12-25 */
+#design .card-lux{display:grid!important;grid-template-columns:minmax(300px,42%) 1fr!important;grid-template-areas:"photo copy" "photo action"!important;column-gap:2.4rem!important;row-gap:1.2rem!important;align-items:center!important}
+#design .card-lux>img.mehab-service-photo{grid-area:photo!important;width:100%!important;height:100%!important;min-height:360px!important;max-height:460px!important;object-fit:cover!important;margin:0!important;border-radius:24px!important}
+#design .card-lux>div:nth-of-type(1){grid-area:copy!important}
+#design .card-lux>div:nth-of-type(2){grid-area:action!important;align-items:flex-start!important}
+#design .card-lux>div.grid.h-20.w-20{display:none!important}
+@media(max-width:767px){
+ #design .card-lux{grid-template-columns:1fr!important;grid-template-areas:"photo" "copy" "action"!important;gap:1.35rem!important;padding:1.25rem!important}
+ #design .card-lux>img.mehab-service-photo{min-height:300px!important;height:320px!important;max-height:none!important}
+ #design .card-lux h3{font-size:2rem!important}
+}
