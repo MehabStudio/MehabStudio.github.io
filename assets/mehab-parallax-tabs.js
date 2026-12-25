@@ -225,3 +225,20 @@ document.querySelectorAll('.mehab-order-form').forEach(function(form){form.addEv
   });
  }
 })();
+
+/* Industry images eager swap + preload 2026-12-25 */
+(function(){
+ if(location.pathname!=='/'&&location.pathname!=='/index.html')return;
+ var files={'کلینیک':'/assets/sector-clinic-sabatlM_.jpg','رستوران':'/assets/sector-restaurant-BCeJeTPN.jpg','املاک':'/assets/sector-realestate-Bi25s2nQ.jpg','پوشاک':'/assets/sector-fashion-CQLdfMKm.jpg'};
+ var sec=document.getElementById('clients');if(!sec)return;
+ var img=sec.querySelector('.mt-8.grid img');if(!img)return;
+ img.classList.add('mehab-industry-img');img.loading='eager';img.decoding='async';img.setAttribute('fetchpriority','high');img.removeAttribute('data-src');
+ Object.keys(files).forEach(function(k){var pre=new Image();pre.decoding='async';pre.src=files[k]});
+ sec.querySelectorAll('[role="tab"]').forEach(function(tab){tab.addEventListener('click',function(){
+  var src=files[tab.textContent.trim()];if(!src)return;
+  img.loading='eager';img.decoding='async';img.setAttribute('fetchpriority','high');img.removeAttribute('data-src');
+  img.onerror=function(){img.onerror=null;img.src=files['رستوران']};
+  if(img.getAttribute('src')!==src)img.src=src;
+  if(img.decode)img.decode().catch(function(){});
+ },true)});
+})();

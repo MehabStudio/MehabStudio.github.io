@@ -326,3 +326,19 @@ h1.mehab-heading-shine,h2.mehab-heading-shine,h3.mehab-heading-shine,h4.mehab-he
 @media (prefers-reduced-motion:reduce){
   h1,h2,h3,h4{animation:none!important;background-position:50% 50%}
 }
+
+/* Industry card mobile premium 2026-12-25 */
+#clients .mt-8.grid{border-radius:32px!important}
+#clients .mt-8.grid>div:first-child{position:relative!important;min-height:420px!important;aspect-ratio:4/5!important;overflow:hidden!important;background:#171208!important}
+#clients .mt-8.grid>div:first-child>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important;display:block!important;opacity:1!important;visibility:visible!important;transform:none!important;animation:none!important}
+#clients .mt-8.grid>div:first-child>div{position:absolute!important;inset:0!important;pointer-events:none!important;background:linear-gradient(to top,rgba(8,6,3,.58),rgba(8,6,3,.05) 48%,transparent 72%)!important}
+#clients .mehab-industry-number{position:absolute!important;inset-inline-start:1.4rem!important;bottom:1.1rem!important;z-index:2!important;font-size:4.8rem!important;line-height:1!important}
+#clients .mt-8.grid>div:last-child{padding:2rem 1.6rem 2.2rem!important}
+#clients .mt-8.grid h3{font-size:clamp(2rem,8vw,2.7rem)!important;line-height:1.35!important}
+#clients .mt-8.grid p{font-size:1.08rem!important;line-height:2!important;margin-top:1rem!important}
+#clients .mt-8.grid li{font-size:1.02rem!important;line-height:1.9!important}
+#clients .mt-8.grid ul{margin-top:1.4rem!important;display:grid;gap:.7rem}
+#clients .mt-8.grid button{min-height:58px!important;font-size:1.05rem!important;padding:.95rem 1.6rem!important;margin-top:2rem!important}
+#clients [role="tab"]{min-height:54px!important;font-size:1.02rem!important;padding:.8rem 1.35rem!important}
+@media(min-width:1024px){#clients .mt-8.grid>div:first-child{min-height:560px!important;aspect-ratio:auto!important}#clients .mt-8.grid>div:last-child{padding:3rem!important}}
+@media(max-width:380px){#clients .mt-8.grid>div:first-child{min-height:380px!important}#clients .mt-8.grid>div:last-child{padding:1.7rem 1.25rem 2rem!important}#clients [role="tab"]{font-size:.98rem!important;padding-inline:1.1rem!important}}
