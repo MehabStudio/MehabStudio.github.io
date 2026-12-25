@@ -170,7 +170,7 @@ document.querySelectorAll('.mehab-order-form').forEach(function(form){form.addEv
 
 /* Critical audit 2026-12-25: preselect, scrollspy pricing/order, anchor offset, lazy video */
 (function(){
- var params=new URLSearchParams(location.search),wanted=params.get('service')||localStorage.getItem('mehab-service');
+ var params=new URLSearchParams(location.search),wanted=params.get('service');
  function preselect(v){if(!v)return;document.querySelectorAll('#order select,.mehab-order-form select[name="service"]').forEach(function(sel){if([].some.call(sel.options,function(o){return o.value===v})){sel.value=v;sel.dispatchEvent(new Event('change',{bubbles:true}))}});try{localStorage.setItem('mehab-service',v)}catch(e){}}
  preselect(wanted);
  document.addEventListener('click',function(e){
@@ -198,4 +198,30 @@ document.querySelectorAll('.mehab-order-form').forEach(function(form){form.addEv
   entries.forEach(function(e){e.target.classList.toggle('mehab-heading-shine',e.isIntersecting)});
  },{rootMargin:'80px 0px',threshold:.01});
  headings.forEach(function(h){io.observe(h)});
+})();
+
+/* Minor audit 2026-12-25: clear stale form errors, neutral homepage defaults */
+(function(){
+ document.querySelectorAll('form').forEach(function(form){
+  var clear=function(){form.querySelectorAll('.mehab-form-error').forEach(function(err){err.textContent='';err.hidden=true});form.querySelectorAll('[aria-invalid="true"]').forEach(function(f){f.removeAttribute('aria-invalid')})};
+  form.addEventListener('input',clear);form.addEventListener('change',clear);
+ });
+ if(location.pathname==='/'||location.pathname==='/index.html'){
+  var form=document.querySelector('#order form');if(!form)return;
+  var selects=form.querySelectorAll('select');
+  var wanted=new URLSearchParams(location.search).get('service');
+  if(!wanted&&selects[1])selects[1].value='';
+  if(selects[0])selects[0].value='';
+  form.querySelectorAll('button').forEach(function(b){
+   b.addEventListener('click',function(e){
+    if(selects[0]&&!selects[0].value||selects[1]&&!selects[1].value){
+     e.preventDefault();e.stopImmediatePropagation();
+     var err=form.querySelector('.mehab-form-error');
+     if(!err){err=document.createElement('p');err.className='mehab-form-error';err.setAttribute('role','alert');form.appendChild(err)}
+     err.textContent=!selects[0].value?'نوع کسب‌وکار را انتخاب کنید.':'خدمت را انتخاب کنید.';err.hidden=false;
+     (!selects[0].value?selects[0]:selects[1]).focus();
+    }
+   },true);
+  });
+ }
 })();
