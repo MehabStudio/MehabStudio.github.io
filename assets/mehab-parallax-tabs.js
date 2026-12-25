@@ -97,3 +97,38 @@ var busy=false;function run(){if(busy)return;busy=true;try{fix()}finally{busy=fa
     else{var ta=document.createElement('textarea');ta.value=text();document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){alert('کپی انجام نشد؛ دوباره تلاش کنید.')}ta.remove()}}
   })})}
 })();
+
+/* Audit fix2 2026-12-25 */
+(function(){
+ function fixCover(){document.querySelectorAll('img[src*="social-cover"]').forEach(function(im){im.src='/assets/samples-cosmetics-cover-BuCpcc6p.jpg';im.alt='نمونه کاور تبلیغاتی مِهاب Mehab'})}
+ fixCover();new MutationObserver(fixCover).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+ if(location.pathname!=='/'&&location.pathname!=='/index.html')return;
+ var clients={
+  'کلینیک':{n:'۰۱',title:'کلینیک زیبایی و دندانپزشکی',desc:'بیمار شما قبل از ورود به کلینیک، پیج و پوستر شما را می‌بیند. طراحی تمیز، آرام و مطمئن، همان حسی است که روی صندلی درمان از شما انتظار دارد.',points:['پوستر خدمات و کمپین‌های نوبت‌دهی','قالب یکدست پست و استوری پیج کلینیک','کارت و بروشور معرفی خدمات'],img:'/assets/sector-clinic-sabatlM_.jpg',alt:'کلینیک زیبایی و دندانپزشکی',cta:'سفارش برای کلینیک من',sector:'clinic'},
+  'رستوران':{n:'۰۲',title:'رستوران و کافه لوکس',desc:'از دعوتنامه افتتاحیه تا منو و پوستر شب‌های ویژه؛ طراحی باید همان طعم و فضایی را منتقل کند که مهمان سر میز تجربه می‌کند.',points:['دعوتنامه و پوستر افتتاحیه و رویداد','منوی چاپی و دیجیتال هم‌هویت با فضا','کاور و محتوای روزانه پیج'],img:'/assets/sector-restaurant-BCeJeTPN.jpg',alt:'رستوران و کافه لوکس',cta:'سفارش برای رستوران من',sector:'restaurant'},
+  'املاک':{n:'۰۳',title:'املاک و ساختمان لوکس',desc:'پروژه چندمیلیاردی با ارائه‌ای معمولی فروخته نمی‌شود. کاتالوگ و محتوای پروژه شما باید به اندازه خود ساختمان، معتبر و چشمگیر باشد.',points:['کاتالوگ و بروشور معرفی پروژه','پوستر پیش‌فروش و رونمایی','هویت بصری دفتر فروش و سازنده'],img:'/assets/sector-realestate-Bi25s2nQ.jpg',alt:'املاک و ساختمان لوکس',cta:'سفارش برای پروژه من',sector:'realestate'},
+  'پوشاک':{n:'۰۴',title:'فروشگاه آنلاین و برند پوشاک',desc:'در فید شلوغ شبکه‌های اجتماعی، کالکشن شما سه ثانیه فرصت دارد. کاور و کمپینی می‌سازیم که اسکرول را متوقف کند.',points:['کاور کالکشن و کمپین فروش فصلی','قالب اختصاصی پست و استوری فروشگاه','بسته‌بندی و لیبل هم‌هویت با برند'],img:'/assets/sector-fashion-CQLdfMKm.jpg',alt:'فروشگاه آنلاین و برند پوشاک و مزون',cta:'سفارش برای برند من',sector:'fashion'}};
+ var sec=document.getElementById('clients');
+ if(sec){var panel=sec.querySelector('.mt-8.grid')||sec;
+  sec.querySelectorAll('[role="tab"]').forEach(function(tab){tab.addEventListener('click',function(){
+   var d=clients[tab.textContent.trim()];if(!d)return;
+   sec.querySelectorAll('[role="tab"]').forEach(function(x){x.classList.toggle('mehab-tab-on',x===tab);x.setAttribute('aria-selected',String(x===tab))});
+   var h=panel.querySelector('h3');if(h)h.textContent=d.title;
+   var p=panel.querySelector('p');if(p)p.textContent=d.desc;
+   var lis=panel.querySelectorAll('li');d.points.forEach(function(v,i){if(lis[i]){var svg=lis[i].querySelector('svg');lis[i].textContent='';if(svg)lis[i].appendChild(svg);lis[i].appendChild(document.createTextNode(v))}});
+   var img=panel.querySelector('img');if(img){img.src=d.img;img.alt=d.alt;img.loading='eager'}
+   var num=[].slice.call(panel.querySelectorAll('span')).filter(function(e){return /^[۰-۹]{2}$/.test(e.textContent.trim())})[0];if(num)num.textContent=d.n;
+   var sel=document.querySelectorAll('#order select')[0];if(sel){sel.value=d.sector;sel.dispatchEvent(new Event('change',{bubbles:true}))}
+   var cta=[].slice.call(panel.querySelectorAll('button')).filter(function(b){return /سفارش برای/.test(b.textContent)})[0];
+   if(cta){cta.textContent=d.cta+' ←';cta.onclick=function(){var s=document.querySelectorAll('#order select')[0];if(s)s.value=d.sector;document.getElementById('order').scrollIntoView({behavior:'smooth'})}}
+  })})}
+ var form=document.querySelector('#order form');
+ if(form){var err=document.createElement('p');err.className='mehab-form-error';err.setAttribute('role','alert');err.hidden=true;form.appendChild(err);
+  var fields=form.querySelectorAll('input,select,textarea');
+  function check(){var name=fields[0].value.trim();var phone=fields[1].value.replace(/[۰-۹]/g,function(c){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)}).replace(/[\s-]/g,'');
+   var msg=name.length<2?'نام و نام خانوادگی را وارد کنید.':(!/^(\+98|0098|0)?9\d{9}$/.test(phone)?'شماره تماس معتبر وارد کنید؛ مثل ۰۹۱۲۳۴۵۶۷۸۹':'');
+   err.textContent=msg;err.hidden=!msg;fields[0].setAttribute('aria-invalid',String(name.length<2));fields[1].setAttribute('aria-invalid',String(!!msg&&name.length>=2));
+   return !msg}
+  form.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(e){if(!check()){e.preventDefault();e.stopImmediatePropagation();err.scrollIntoView({block:'center'})}},true)});
+  [fields[0],fields[1]].forEach(function(f){f.addEventListener('input',function(){if(!err.hidden)check()})})}
+})();

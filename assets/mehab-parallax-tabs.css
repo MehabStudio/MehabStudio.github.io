@@ -104,3 +104,13 @@ header{position:sticky;top:0;z-index:70!important;background:rgba(10,9,7,.98)!im
 html{scroll-padding-top:196px}
 main section[id],#mehab-gallery,#pricing,#about,#faq{scroll-margin-top:196px}
 @media(max-width:767px){html{scroll-padding-top:184px}main section[id],#mehab-gallery,#pricing,#about,#faq{scroll-margin-top:184px}.mehab-tabs{max-width:calc(100vw - 16px)}}
+
+/* Audit fix2 2026-12-25 */
+h1{line-height:1.5!important}
+[role="tab"]:not(.mehab-tab-on){color:#f3e5c3!important;opacity:1!important}
+.mehab-form-error{margin-top:14px;padding:12px 16px;border:1px solid rgba(248,113,113,.7);border-radius:14px;background:rgba(127,29,29,.35);color:#fecaca;font-weight:700;text-align:center}
+.mehab-form-error[hidden]{display:none}
+@media(max-width:767px){
+ .mehab-tabs{max-width:calc(100vw - 12px);gap:2px;padding:5px;mask-image:linear-gradient(to left,transparent 0,black 26px);-webkit-mask-image:linear-gradient(to left,transparent 0,black 26px)}
+ .mehab-tabs a{font-size:14px!important;padding:9px 11px!important}
+}
