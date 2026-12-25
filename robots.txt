@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mehabstudio.github.io/sitemap.xml
+Sitemap: https://mehab.pages.dev/sitemap.xml
