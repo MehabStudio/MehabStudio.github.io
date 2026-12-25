@@ -171,3 +171,13 @@ label{font-weight:700}
 .mehab-order-form button{min-height:52px;border:0;border-radius:999px;background:linear-gradient(135deg,#b8860b,#f6d365);color:#171106;font:inherit;font-weight:800;cursor:pointer}
 .mehab-other-services div{display:flex;flex-wrap:wrap;gap:10px}.mehab-other-services a{color:#f3e5c3;text-decoration:none;border:1px solid rgba(212,175,55,.45);border-radius:999px;padding:8px 15px}
 @media(max-width:767px){.mehab-enrich{padding-bottom:calc(150px + env(safe-area-inset-bottom))}body{padding-bottom:calc(124px + env(safe-area-inset-bottom))!important}footer{padding-bottom:calc(144px + env(safe-area-inset-bottom))!important}}
+
+/* Final fix 2026-12-25: unified single-row header, all pages */
+header.glass>div,header>div{flex-wrap:nowrap!important;align-items:center}
+header .mehab-brand{display:flex;align-items:center;gap:.7rem;flex:0 0 auto;text-decoration:none;color:inherit}
+header nav.mehab-headnav{display:none;gap:.25rem;flex:1 1 auto;justify-content:center}
+@media(min-width:1024px){header nav.mehab-headnav{display:flex}}
+header nav.mehab-headnav a{border-radius:999px;padding:.4rem .9rem;font-size:.95rem;white-space:nowrap}
+header .mehab-head-actions{display:flex;align-items:center;gap:.5rem;flex:0 0 auto;margin-inline-start:auto}
+@media(min-width:1024px){header .mehab-head-actions{margin-inline-start:0}header .mehab-burger{display:none!important}}
+@media(max-width:480px){header .font-display{font-size:1.15rem!important}header .mehab-cta{padding-inline:10px!important;font-size:13px!important}}

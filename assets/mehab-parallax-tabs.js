@@ -1,10 +1,10 @@
 (function(){
  if(window.__mehabPx)return;window.__mehabPx=1;
- var tabs=[["خانه","#top"],["خدمات","#design"],["نمونه‌کارها","#work"],["قیمت‌ها","#pricing"],["درباره مِهاب","#about"],["پرسش‌ها","#faq"],["ثبت سفارش","#order"]];
+ var homePage=(location.pathname==="/"||location.pathname==="/index.html");var pre=homePage?"":"/";var tabs=[["خانه",pre+"#top"],["خدمات",pre+"#design"],["نمونه‌کارها",pre+"#work"],["قیمت‌ها",pre+"#pricing"],["درباره مِهاب",pre+"#about"],["پرسش‌ها",pre+"#faq"],["ثبت سفارش",pre+"#order"]];
  var nav=document.createElement("nav");nav.className="mehab-tabs";nav.setAttribute("aria-label","تب‌های سایت مِهاب");
  tabs.forEach(function(t){var a=document.createElement("a");a.href=t[1];a.textContent=t[0];nav.appendChild(a)});
  document.body.appendChild(nav);
- nav.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;var id=a.getAttribute("href");var el=document.querySelector(id);if(!el)return;e.preventDefault();var go=function(){var y=el.getBoundingClientRect().top+scrollY-176;scrollTo({top:Math.max(0,y),behavior:"auto"})};go();setTimeout(go,80);setTimeout(go,350);history.replaceState(null,"",id);});
+ nav.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;var id="#"+a.getAttribute("href").split("#")[1];var el=document.querySelector(id);if(!el)return;e.preventDefault();var go=function(){var y=el.getBoundingClientRect().top+scrollY-176;scrollTo({top:Math.max(0,y),behavior:"auto"})};go();setTimeout(go,80);setTimeout(go,350);history.replaceState(null,"",id);});
  var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
  var imgs=[];
  imgs.forEach(function(im,i){im.classList.add("mehab-px");im.dataset.depth=(i%3+1)});
@@ -22,9 +22,9 @@
      });
      if(emblem)emblem.style.transform="rotateY("+(p*720)+"deg)";
    }
-   var cur="#top";
+   var cur=homePage?"#top":"#design";
    tabs.forEach(function(t){var el=document.querySelector(t[1]);if(el&&el.getBoundingClientRect().top<innerHeight*.45)cur=t[1]});
-   nav.querySelectorAll("a").forEach(function(a){a.classList.toggle("active",a.getAttribute("href")===cur)});
+   nav.querySelectorAll("a").forEach(function(a){a.classList.toggle("active",("#"+a.getAttribute("href").split("#")[1])===cur)});
  }
  addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
  addEventListener("resize",update);update();
@@ -123,3 +123,12 @@ var busy=false;function run(){if(busy)return;busy=true;try{fix()}finally{busy=fa
 /* mehab-audit-tabs-forms */
 document.addEventListener('click',function(e){var t=e.target.closest('[role="tab"],.mehab-tabs a');if(t)setTimeout(function(){t.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})},0)});
 document.querySelectorAll('.mehab-order-form').forEach(function(form){form.addEventListener('submit',function(e){e.preventDefault();var name=form.name.value.trim(),phone=form.phone.value.replace(/[۰-۹]/g,function(c){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)}).replace(/[\s-]/g,''),err=form.querySelector('.mehab-form-error');var msg=name.length<2?'نام و نام خانوادگی را وارد کنید.':(!/^(\+98|0098|0)?9\d{9}$/.test(phone)?'شماره تماس معتبر وارد کنید.':'');err.textContent=msg;err.hidden=!msg;if(msg){(name.length<2?form.name:form.phone).focus();return}var text='سلام، سفارش جدید مِهاب Mehab\nنام: '+name+'\nشماره تماس: '+form.phone.value.trim()+'\nخدمت: '+form.service.value+'\nتوضیح پروژه: '+(form.project.value.trim()||'—');window.open('https://t.me/MehabOrders_bot?text='+encodeURIComponent(text),'_blank','noopener')})});
+
+/* Final fix 2026-12-25: mobile menu panel on service pages (root anchors) */
+(function(){if(document.querySelector('.mehab-menu-panel'))return;
+ var btn=document.querySelector('header button[aria-label="باز کردن منو"]');if(!btn)return;
+ var panel=document.createElement('nav');panel.className='mehab-menu-panel';panel.hidden=true;panel.setAttribute('aria-label','منوی سایت مِهاب');
+ [['خانه','/#top'],['خدمات','/#design'],['نمونه‌کارها','/#work'],['قیمت‌ها','/#pricing'],['درباره مِهاب','/#about'],['پرسش‌ها','/#faq'],['ثبت سفارش','/#order']].forEach(function(l){var a=document.createElement('a');a.href=l[1];a.textContent=l[0];panel.appendChild(a)});
+ document.body.appendChild(panel);
+ btn.addEventListener('click',function(){panel.hidden=!panel.hidden;btn.setAttribute('aria-expanded',String(!panel.hidden))});
+ panel.addEventListener('click',function(){panel.hidden=true;btn.setAttribute('aria-expanded','false')});})();
