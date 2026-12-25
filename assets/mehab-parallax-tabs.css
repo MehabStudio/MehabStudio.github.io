@@ -65,3 +65,19 @@ main section[id],#mehab-gallery,#pricing,#about{scroll-margin-top:176px}
 #mehab-static-sections{padding-bottom:96px}
 header{scroll-margin-top:0}
 @media(max-width:767px){html{scroll-padding-top:168px}main section[id],#mehab-gallery,#pricing,#about{scroll-margin-top:168px}}
+
+/* Audit fix 2026-12-25 */
+header.glass,header{ background:rgba(10,9,7,.94)!important; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+body{padding-bottom:92px}
+@media(min-width:768px){body{padding-bottom:0}}
+.sticky-bar{background:rgba(10,9,7,.96)!important;backdrop-filter:blur(14px)}
+.mehab-tabs{max-width:96vw;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mehab-tabs a{flex:0 0 auto}
+#faq{scroll-margin-top:176px}
+.mg-nav button{opacity:1!important;visibility:visible!important;position:relative;z-index:5;color:#f3d67c!important}
+footer{padding-bottom:110px}
+@media(min-width:768px){footer{padding-bottom:0}}
+
+nav[aria-label^="خدمات"]{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 16px;background:rgba(10,9,7,.94);border-bottom:1px solid rgba(212,175,55,.35);font-family:Vazirmatn,Tahoma,sans-serif}
+nav[aria-label^="خدمات"] a{color:#f3e5c3;text-decoration:none;border:1px solid rgba(212,175,55,.4);border-radius:999px;padding:6px 14px;font-size:15px}
+nav[aria-label^="خدمات"] a:hover{color:#f6d365}
