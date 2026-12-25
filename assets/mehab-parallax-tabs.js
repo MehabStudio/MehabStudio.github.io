@@ -187,3 +187,15 @@ document.querySelectorAll('.mehab-order-form').forEach(function(form){form.addEv
  addEventListener('scroll',function(){requestAnimationFrame(spy)},{passive:true});addEventListener('resize',spy);spy();
  if(location.hash) setTimeout(function(){goHash(location.hash)},60);
 })();
+
+
+/* Animate gold headings only while visible: light on mobile */
+(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var headings=document.querySelectorAll('h1,h2,h3,h4');
+ if(!('IntersectionObserver' in window)){headings.forEach(function(h){h.classList.add('mehab-heading-shine')});return}
+ var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){e.target.classList.toggle('mehab-heading-shine',e.isIntersecting)});
+ },{rootMargin:'80px 0px',threshold:.01});
+ headings.forEach(function(h){io.observe(h)});
+})();
