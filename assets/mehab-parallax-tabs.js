@@ -119,3 +119,7 @@ var busy=false;function run(){if(busy)return;busy=true;try{fix()}finally{busy=fa
   form.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(e){if(!check()){e.preventDefault();e.stopImmediatePropagation();err.scrollIntoView({block:'center'})}},true)});
   [fields[0],fields[1]].forEach(function(f){f.addEventListener('input',function(){if(!err.hidden)check()})})}
 })();
+
+/* mehab-audit-tabs-forms */
+document.addEventListener('click',function(e){var t=e.target.closest('[role="tab"],.mehab-tabs a');if(t)setTimeout(function(){t.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})},0)});
+document.querySelectorAll('.mehab-order-form').forEach(function(form){form.addEventListener('submit',function(e){e.preventDefault();var name=form.name.value.trim(),phone=form.phone.value.replace(/[۰-۹]/g,function(c){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)}).replace(/[\s-]/g,''),err=form.querySelector('.mehab-form-error');var msg=name.length<2?'نام و نام خانوادگی را وارد کنید.':(!/^(\+98|0098|0)?9\d{9}$/.test(phone)?'شماره تماس معتبر وارد کنید.':'');err.textContent=msg;err.hidden=!msg;if(msg){(name.length<2?form.name:form.phone).focus();return}var text='سلام، سفارش جدید مِهاب Mehab\nنام: '+name+'\nشماره تماس: '+form.phone.value.trim()+'\nخدمت: '+form.service.value+'\nتوضیح پروژه: '+(form.project.value.trim()||'—');window.open('https://t.me/MehabOrders_bot?text='+encodeURIComponent(text),'_blank','noopener')})});
