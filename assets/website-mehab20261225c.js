@@ -1,0 +1,1 @@
+import{r as e}from"./index-mehab20261225c.js";import{t}from"./ServicePage-mehab20261225c.js";var n=e(),r=()=>(0,n.jsx)(t,{slug:`website`});export{r as component};
