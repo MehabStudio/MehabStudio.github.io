@@ -121,3 +121,7 @@ h1{line-height:1.5!important}
 #clients .relative>span.tab-panel-enter{line-height:1.2!important;padding:0 .18em;bottom:.45rem!important;right:1rem!important;overflow:visible}
 #clients .mt-8.grid{overflow:hidden}
 #clients .mt-8.grid img{object-position:center}
+
+/* Header logo larger + emblem centred 2026-12-25 */
+header img[alt*="لوگوی"]{width:56px!important;height:56px!important;flex:0 0 56px;object-fit:cover!important;object-position:center 36%!important;border-radius:50%!important;border:1px solid rgba(212,175,55,.85);box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 0 3px rgba(212,175,55,.14)}
+@media(max-width:480px){header img[alt*="لوگوی"]{width:52px!important;height:52px!important;flex-basis:52px}}
