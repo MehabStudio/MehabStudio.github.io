@@ -269,3 +269,38 @@ header .mehab-head-actions{gap:.4rem!important}
  header .mehab-brand>span{font-size:1.28rem!important}
  header .mehab-cta{font-size:12px!important;padding-inline:8px!important}
 }
+
+
+/* Premium brand light sweep 2026-12-25 — CSS only, no layout shift */
+header .mehab-brand>span{
+  background-image:linear-gradient(110deg,#fff8e6 0%,#f3df9d 34%,#c99b2f 46%,#fff3b3 50%,#c99b2f 54%,#f3df9d 66%,#fff8e6 100%);
+  background-size:230% 100%;
+  background-position:115% 50%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  color:transparent;
+  animation:mehab-brand-sweep 7s ease-in-out infinite;
+}
+header .mehab-brand>span small{
+  background:none;
+  -webkit-text-fill-color:#b8aa86;
+  color:#b8aa86;
+}
+header .mehab-brand img[alt*="لوگوی"]{
+  animation:mehab-logo-glow 7s ease-in-out infinite;
+}
+@keyframes mehab-brand-sweep{
+  0%,18%{background-position:115% 50%}
+  58%,100%{background-position:-115% 50%}
+}
+@keyframes mehab-logo-glow{
+  0%,18%,100%{filter:brightness(1);box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 0 3px rgba(212,175,55,.14),0 0 10px rgba(212,175,55,.18)}
+  38%{filter:brightness(1.14);box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 0 3px rgba(246,211,101,.34),0 0 22px rgba(246,211,101,.48)}
+  58%{filter:brightness(1.03);box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 0 3px rgba(212,175,55,.2),0 0 13px rgba(212,175,55,.25)}
+}
+@media (prefers-reduced-motion:reduce){
+  header .mehab-brand>span,
+  header .mehab-brand img[alt*="لوگوی"]{animation:none!important}
+  header .mehab-brand>span{background-position:50% 50%}
+}
