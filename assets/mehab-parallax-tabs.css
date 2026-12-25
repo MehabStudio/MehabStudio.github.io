@@ -94,3 +94,13 @@ header button{white-space:nowrap}
 body{padding-bottom:104px}
 nav[aria-label="خدمات مِهاب"]{max-width:980px!important;margin:0 auto!important;padding:26px 18px!important;background:rgba(10,9,7,.96);border-top:1px solid rgba(212,175,55,.35);color:#f3e5c3;text-align:center;line-height:2.4}
 nav[aria-label="خدمات مِهاب"] a{color:#f6d365;text-decoration:none}
+
+
+/* Remaining fix 2026-12-25 */
+header{position:sticky;top:0;z-index:70!important;background:rgba(10,9,7,.98)!important}
+.mehab-tabs{z-index:65;padding-inline:10px;scroll-padding-inline:14px}
+[role="tablist"]{mask-image:none!important;-webkit-mask-image:none!important;padding-inline:10px!important;scroll-padding-inline:14px}
+.marquee-track{position:relative;z-index:0}
+html{scroll-padding-top:196px}
+main section[id],#mehab-gallery,#pricing,#about,#faq{scroll-margin-top:196px}
+@media(max-width:767px){html{scroll-padding-top:184px}main section[id],#mehab-gallery,#pricing,#about,#faq{scroll-margin-top:184px}.mehab-tabs{max-width:calc(100vw - 16px)}}

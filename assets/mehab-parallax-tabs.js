@@ -45,54 +45,55 @@ var foot=document.querySelector('footer');if(foot){links.forEach(function(s){if(
 document.querySelectorAll('.mg-nav button').forEach(function(b,i){b.setAttribute('aria-label',i?'نمونه بعدی':'نمونه قبلی');if(!b.textContent.trim())b.textContent=i?'‹':'›';b.style.opacity='1';b.style.visibility='visible'});}
 var busy=false;function run(){if(busy)return;busy=true;try{fix()}finally{busy=false}}run();var mo=new MutationObserver(run);mo.observe(document.body,{childList:true,subtree:true});setTimeout(function(){mo.disconnect()},15000);})();
 
-/* Final fix 2026-12-25: homepage static, vanilla menu/tabs/form (no React hydration) */
+/* Remaining fix 2026-12-25: exact tab data, validated copy, stable anchors */
 (function(){
  if(location.pathname!=='/'&&location.pathname!=='/index.html')return;
- var go=function(id){var el=document.querySelector(id);if(el)scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-150),behavior:'smooth'})};
- // menu
+ var offset=function(){var h=document.querySelector('header');return (h?h.offsetHeight:72)+104};
+ var go=function(id){var el=document.querySelector(id);if(el)scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-offset()),behavior:'smooth'})};
  var btn=document.querySelector('button[aria-label="باز کردن منو"]');
  if(btn){var panel=document.createElement('nav');panel.className='mehab-menu-panel';panel.hidden=true;
   [['خدمات','#design'],['صنایع','#clients'],['نمونه‌کارها','#work'],['قیمت‌ها','#pricing'],['درباره مِهاب','#about'],['پرسش‌ها','#faq'],['ثبت سفارش','#order']].forEach(function(l){var a=document.createElement('a');a.href=l[1];a.textContent=l[0];panel.appendChild(a)});
   document.body.appendChild(panel);
   btn.addEventListener('click',function(){panel.hidden=!panel.hidden;btn.setAttribute('aria-expanded',String(!panel.hidden))});
   panel.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();panel.hidden=true;go(a.getAttribute('href'))});}
- // order buttons
  document.querySelectorAll('button').forEach(function(b){if(/ثبت سفارش/.test(b.textContent)&&b.closest('form')===null)b.addEventListener('click',function(){go('#order')})});
- // tabs
- var data={
-  design:{'پوستر و بنر':['پوستر و بنر','پوستر افتتاحیه، رویداد، کمپین فروش و اطلاع‌رسانی؛ در ابعاد چاپی و فرمت استوری و پست.',['طراحی کاملاً اختصاصی','نسخه چاپی + استوری + پست','تحویل فایل چاپی و دیجیتال'],'/poster/'],
-  'کاور و محتوا':['کاور و محتوا','کاور پست و استوری هم‌هویت با برند؛ خوانا، لوکس و آماده انتشار.',['قالب اختصاصی پیج','متن فارسی تمیز','نسخه پست و استوری'],'/cover/'],
-  'منوی لوکس':['منوی لوکس','منوی چاپی و دیجیتال هم‌هویت با فضای رستوران و کافه.',['چیدمان خوانا','نسخه چاپی و QR','هماهنگ با دکور'],'/menu/'],
-  'هویت بصری':['هویت بصری','لوگو، رنگ و عناصر گرافیکی یکدست برای برند شما.',['لوگوی اختصاصی','پالت رنگ برند','راهنمای استفاده'],'/brand/'],
-  'بنر، کاربرگ و کاور':['بنر، کاربرگ و کاور','بنر تبلیغاتی، کاربرگ و کاور با یک هویت بصری واحد.',['ابعاد چاپ و دیجیتال','طرح اختصاصی','تحویل سریع'],'/banner/']},
-  clients:{'کلینیک':['کلینیک زیبایی و دندانپزشکی','طراحی تمیز و لوکس برای اعتماد بیمار و مشتری.',['پوستر خدمات','کاور پیج','هویت بصری'],'/brand/'],
-  'رستوران':['رستوران و کافه لوکس','از دعوتنامه افتتاحیه تا منو و پوستر شب‌های ویژه.',['دعوتنامه و پوستر','منوی چاپی و دیجیتال','کاور روزانه پیج'],'/menu/'],
-  'املاک':['املاک و ساختمان لوکس','چیدمان مجازی و معرفی حرفه‌ای ملک برای فروش بهتر.',['چیدمان مجازی','ویدیوی معرفی','پوستر فروش'],'/virtual-staging/'],
-  'پوشاک':['پوشاک و مزون','کاور، بنر و محتوای فروش هم‌سطح برندهای لوکس.',['کاور کالکشن','بنر فروش','ویدیوی تبلیغاتی'],'/cover/']}};
- ['design','clients'].forEach(function(secId){
-  var sec=document.getElementById(secId);if(!sec)return;
-  var tabs=[].slice.call(sec.querySelectorAll('[role="tab"]'));
-  tabs.forEach(function(tab){tab.addEventListener('click',function(){
-   tabs.forEach(function(t){t.setAttribute('aria-selected','false');t.classList.remove('mehab-tab-on')});
-   tab.setAttribute('aria-selected','true');tab.classList.add('mehab-tab-on');
-   var d=(data[secId]||{})[tab.textContent.trim()];if(!d)return;
-   var card=sec.querySelector('.card-lux')||sec;
-   var h=card.querySelector('h3');if(h)h.textContent=d[0];
-   var p=card.querySelector('p');if(p)p.textContent=d[1];
-   var lis=card.querySelectorAll('li');d[2].forEach(function(v,i){if(lis[i])lis[i].textContent=v});
-   var link=card.querySelector('a[href^="/"]');if(link)link.href=d[3];
-  })});
-  var on=sec.querySelector('[aria-selected="true"]');if(on)on.classList.add('mehab-tab-on');
- });
- // form
+ var design={
+  'پوستر و بنر':{tag:'خدمت شاخص',title:'پوستر و بنر',desc:'پوستر افتتاحیه، رویداد، کمپین فروش و اطلاع‌رسانی؛ در ابعاد چاپی و فرمت استوری و پست.',points:['طراحی کاملاً اختصاصی','نسخه چاپی + استوری + پست','تحویل فایل چاپی و دیجیتال'],href:'/poster/',img:'/assets/samples-poster-DGf_RHKD.jpg',alt:'نمونه پوستر و بنر مِهاب Mehab',service:'poster'},
+  'کاور و محتوا':{tag:'پیج یکدست',title:'کاور و محتوا',desc:'کاور پست و استوری، قالب اختصاصی پیج و کمپین‌های مناسبتی با یک زبان بصری یکدست.',points:['قالب اختصاصی پیج','کاور هایلایت','کمپین‌های مناسبتی'],href:'/cover/',img:'/assets/samples-cover-Br3fhIVa.jpg',alt:'نمونه کاور و محتوا مِهاب Mehab',service:'cover'},
+  'منوی لوکس':{tag:'رستوران و کافه',title:'منوی لوکس',desc:'منوی چاپی و دیجیتال (QR) که خودش بخشی از تجربه لوکس مشتری شماست؛ خوانا، شیک و اشتهاآور.',points:['منوی چاپی و QR','عکاسی‌محور یا تایپوگرافیک','هم‌هویت با دکور'],href:'/menu/',img:'/assets/samples-menu-DopEXU7E.jpg',alt:'نمونه منوی لوکس مِهاب Mehab',service:'menu'},
+  'هویت بصری':{tag:'برندینگ',title:'هویت بصری',desc:'لوگو، پالت رنگ، تایپوگرافی و دفترچه هویت؛ پایه‌ای که همه طراحی‌های بعدی برند روی آن می‌نشیند.',points:['لوگو و نشانه','پالت و تایپوگرافی','دفترچه هویت برند'],href:'/brand/',img:'/assets/samples-brand-CdWWC0zh.jpg',alt:'نمونه هویت بصری مِهاب Mehab',service:'brand'},
+  'بنر، کاربرگ و کاور':{tag:'همه فرمت‌ها',title:'بنر، کاربرگ و کاور',desc:'بنر تبلیغاتی، کاربرگ آموزشی، کاور استوری و پست و کاور آهنگ — هر فرمت با همان زبان بصری برند شما، آماده انتشار.',points:['بنر تبلیغاتی همه ابعاد','کاربرگ آموزشی کودک و بزرگسال','کاور آهنگ و پادکست'],href:'/banner/',img:'/assets/samples/banner.svg',alt:'نمونه بنر، کاربرگ و کاور مِهاب Mehab',service:'banner'}};
+ var clients={
+  'کلینیک':{n:'۰۱',title:'کلینیک زیبایی و دندانپزشکی',desc:'بیمار شما قبل از ورود به کلینیک، پیج و پوستر شما را می‌بیند. طراحی تمیز، آرام و مطمئن، همان حسی است که روی صندلی درمان از شما انتظار دارد.',points:['پوستر خدمات و کمپین‌های نوبت‌دهی','قالب یکدست پست و استوری پیج کلینیک','کارت و بروشور معرفی خدمات'],img:'/assets/sector-clinic-sabatlM_.jpg',alt:'کلینیک زیبایی و دندانپزشکی',cta:'سفارش برای کلینیک من',sector:'clinic'},
+  'رستوران':{n:'۰۲',title:'رستوران و کافه لوکس',desc:'از دعوتنامه افتتاحیه تا منو و پوستر شب‌های ویژه؛ طراحی باید همان طعم و فضایی را منتقل کند که مهمان سر میز تجربه می‌کند.',points:['دعوتنامه و پوستر افتتاحیه و رویداد','منوی چاپی و دیجیتال هم‌هویت با فضا','کاور و محتوای روزانه پیج'],img:'/assets/sector-restaurant-BCeJeTPN.jpg',alt:'رستوران و کافه لوکس',cta:'سفارش برای رستوران من',sector:'restaurant'},
+  'املاک':{n:'۰۳',title:'املاک و ساختمان لوکس',desc:'پروژه چندمیلیاردی با ارائه‌ای معمولی فروخته نمی‌شود. کاتالوگ و محتوای پروژه شما باید به اندازه خود ساختمان، معتبر و چشمگیر باشد.',points:['کاتالوگ و بروشور معرفی پروژه','پوستر پیش‌فروش و رونمایی','هویت بصری دفتر فروش و سازنده'],img:'/assets/sector-realestate-Bi25s2nQ.jpg',alt:'املاک و ساختمان لوکس',cta:'سفارش برای پروژه من',sector:'realestate'},
+  'پوشاک':{n:'۰۴',title:'فروشگاه آنلاین و برند پوشاک',desc:'در فید شلوغ شبکه‌های اجتماعی، کالکشن شما سه ثانیه فرصت دارد. کاور و کمپینی می‌سازیم که اسکرول را متوقف کند.',points:['کاور کالکشن و کمپین فروش فصلی','قالب اختصاصی پست و استوری فروشگاه','بسته‌بندی و لیبل هم‌هویت با برند'],img:'/assets/sector-fashion-CQLdfMKm.jpg',alt:'فروشگاه آنلاین و برند پوشاک و مزون',cta:'سفارش برای برند من',sector:'fashion'}};
+ function setCommon(card,d){var h=card.querySelector('h3');if(h)h.textContent=d.title;var p=card.querySelector('p');if(p)p.textContent=d.desc;var lis=card.querySelectorAll('li');d.points.forEach(function(v,i){if(lis[i]){var svg=lis[i].querySelector('svg');lis[i].textContent='';if(svg)lis[i].appendChild(svg);lis[i].appendChild(document.createTextNode(v))}})}
+ function bind(secId,data,apply){var sec=document.getElementById(secId);if(!sec)return;var tabs=[].slice.call(sec.querySelectorAll('[role="tab"]'));
+  tabs.forEach(function(tab){tab.addEventListener('click',function(){tabs.forEach(function(x){x.setAttribute('aria-selected','false');x.classList.remove('mehab-tab-on')});tab.setAttribute('aria-selected','true');tab.classList.add('mehab-tab-on');var d=data[tab.textContent.trim()];if(d)apply(sec,d);tab.scrollIntoView({block:'nearest',inline:'center'})})});
+  var on=sec.querySelector('[aria-selected="true"]');if(on)on.classList.add('mehab-tab-on')}
+ bind('design',design,function(sec,d){var card=sec.querySelector('.card-lux')||sec;setCommon(card,d);
+  var tag=card.querySelector('.kicker,span');if(tag&&tag.textContent.trim()!==d.title)tag.textContent=d.tag;
+  var img=card.querySelector('img.mehab-service-photo')||card.querySelector('img');if(img){img.src=d.img;img.alt=d.alt;img.loading='eager';img.decoding='async'}
+  var link=card.querySelector('a[href^="/"]');if(link){link.href=d.href;link.textContent='صفحه اختصاصی '+d.title+' ←'}
+  var orderBtn=[].slice.call(card.querySelectorAll('button')).filter(function(b){return /سفارش این خدمت/.test(b.textContent)})[0];
+  if(orderBtn)orderBtn.onclick=function(){var sel=document.querySelectorAll('#order select')[1];if(sel)sel.value=d.service;go('#order')}});
+ bind('clients',clients,function(sec,d){var card=sec.querySelector('.card-lux')||sec;setCommon(card,d);
+  var img=card.querySelector('img');if(img){img.src=d.img;img.alt=d.alt;img.loading='eager';img.decoding='async'}
+  var num=[].slice.call(card.querySelectorAll('span,div')).filter(function(e){return /^[۰-۹]{2}$/.test(e.textContent.trim())})[0];if(num)num.textContent=d.n;
+  var cta=[].slice.call(card.querySelectorAll('button')).filter(function(b){return /سفارش برای/.test(b.textContent)})[0];
+  if(cta){cta.textContent=d.cta+' ←';cta.onclick=function(){var sel=document.querySelectorAll('#order select')[0];if(sel)sel.value=d.sector;go('#order')}}});
  var form=document.querySelector('#order form');
  if(form){var fields=form.querySelectorAll('input,select,textarea');
+  var valid=function(){var name=fields[0].value.trim(),phone=fields[1].value.replace(/[۰-۹]/g,function(c){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)}).replace(/[\s-]/g,'');
+   if(name.length<2){alert('نام و نام خانوادگی را وارد کنید.');fields[0].focus();return false}
+   if(!/^(\+98|0098|0)?9\d{9}$/.test(phone)){alert('شماره تماس معتبر وارد کنید.');fields[1].focus();return false}return true};
   var text=function(){var v=[].map.call(fields,function(f){return f.tagName==='SELECT'?f.options[f.selectedIndex].text:f.value.trim()});
    return 'سفارش جدید مِهاب Mehab\nنام: '+v[0]+'\nتماس: '+v[1]+'\nکسب‌وکار: '+v[2]+'\nخدمت: '+v[3]+'\nتوضیحات: '+(v[4]||'-')};
-  var btns=form.querySelectorAll('button');
-  btns.forEach(function(b){b.addEventListener('click',function(){
-   if(/تلگرام/.test(b.textContent)){if(!fields[0].value.trim()||!fields[1].value.trim()){alert('نام و شماره تماس را وارد کنید.');return}
-    open('https://t.me/MehabOrders_bot?text='+encodeURIComponent(text()),'_blank')}
-   else if(/کپی/.test(b.textContent)){navigator.clipboard&&navigator.clipboard.writeText(text());b.textContent='متن سفارش کپی شد.'}
+  form.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+   if(/تلگرام/.test(b.textContent)){if(valid())open('https://t.me/MehabOrders_bot?text='+encodeURIComponent(text()),'_blank')}
+   else if(/کپی/.test(b.textContent)){if(!valid())return;var done=function(){b.textContent='متن سفارش کپی شد.'};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text()).then(done,function(){alert('کپی انجام نشد؛ دوباره تلاش کنید.')});
+    else{var ta=document.createElement('textarea');ta.value=text();document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){alert('کپی انجام نشد؛ دوباره تلاش کنید.')}ta.remove()}}
   })})}
 })();
