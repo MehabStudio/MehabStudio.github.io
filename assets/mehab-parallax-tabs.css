@@ -125,3 +125,38 @@ h1{line-height:1.5!important}
 /* Header logo larger + emblem centred 2026-12-25 */
 header img[alt*="لوگوی"]{width:56px!important;height:56px!important;flex:0 0 56px;object-fit:cover!important;object-position:center 36%!important;border-radius:50%!important;border:1px solid rgba(212,175,55,.85);box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 0 3px rgba(212,175,55,.14)}
 @media(max-width:480px){header img[alt*="لوگوی"]{width:52px!important;height:52px!important;flex-basis:52px}}
+
+/* Senior designer QA 2026-12-25 */
+:root{--mehab-ink:#f7ecd0;--mehab-soft:#e2d2aa;--mehab-gold:#f6d365}
+html{scroll-behavior:smooth;scroll-padding-bottom:120px}
+body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:#f6d365;color:#171106}
+:focus-visible{outline:3px solid #f6d365!important;outline-offset:3px;border-radius:8px}
+a,button,[role="tab"]{touch-action:manipulation}
+button,[role="tab"],.sticky-bar a{min-height:48px}
+.text-muted-foreground,.text-ink-soft{color:var(--mehab-soft)!important}
+p{max-width:72ch}
+header img[alt*="لوگوی"]{width:48px!important;height:48px!important;flex:0 0 48px;object-fit:cover!important;object-position:center 36%!important}
+@media(max-width:640px){
+ header img[alt*="لوگوی"]{width:44px!important;height:44px!important;flex-basis:44px}
+ header .font-display{font-size:1.35rem!important}
+ header>div{gap:.55rem!important;padding-inline:14px!important}
+ body{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
+ footer{padding-bottom:calc(128px + env(safe-area-inset-bottom))!important}
+ .sticky-bar{padding:12px 12px calc(12px + env(safe-area-inset-bottom))!important;box-shadow:0 -12px 36px rgba(0,0,0,.55)}
+}
+.reveal,.tab-panel-enter,#clients .mt-8.grid,#clients .mt-8.grid img{opacity:1!important;visibility:visible!important;transform:none!important;animation:none!important}
+#clients .mt-8.grid{min-height:320px}
+.mehab-industry-number{line-height:1.15!important;padding:.08em .16em;inset-inline-start:1.25rem!important;bottom:1rem!important;text-shadow:0 4px 24px rgba(0,0,0,.8);overflow:visible}
+[role="tablist"],.mehab-tabs{scroll-padding-inline:18px;mask-image:linear-gradient(to left,transparent 0,black 24px,black calc(100% - 24px),transparent 100%)!important;-webkit-mask-image:linear-gradient(to left,transparent 0,black 24px,black calc(100% - 24px),transparent 100%)!important}
+[role="tab"]{min-width:48px}
+input,select,textarea{font-size:16px!important;min-height:52px}
+textarea{min-height:112px}
+label{font-weight:700}
+.mehab-sample-figure{max-width:min(720px,calc(100vw - 32px))!important;margin:36px auto!important}
+.mehab-sample-figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center;display:block}
+@media(min-width:768px){.mehab-sample-figure img{aspect-ratio:16/10}}
+.mehab-skip{position:fixed;top:-80px;inset-inline-start:16px;z-index:200;background:#f6d365;color:#171106;padding:12px 18px;border-radius:999px;font-weight:800;transition:top .2s}
+.mehab-skip:focus{top:14px}
+@media(hover:none){.card-lux:hover{transform:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

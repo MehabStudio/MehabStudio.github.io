@@ -6,9 +6,9 @@
  document.body.appendChild(nav);
  nav.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;var id=a.getAttribute("href");var el=document.querySelector(id);if(!el)return;e.preventDefault();var go=function(){var y=el.getBoundingClientRect().top+scrollY-176;scrollTo({top:Math.max(0,y),behavior:"auto"})};go();setTimeout(go,80);setTimeout(go,350);history.replaceState(null,"",id);});
  var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
- var imgs=[].slice.call(document.querySelectorAll("main img, section img"));
+ var imgs=[];
  imgs.forEach(function(im,i){im.classList.add("mehab-px");im.dataset.depth=(i%3+1)});
- var emblem=document.querySelector('img[alt*="لوگوی"]');
+ var emblem=null;
  var ticking=false;
  function update(){
    ticking=false;
