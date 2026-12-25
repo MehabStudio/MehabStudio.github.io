@@ -181,3 +181,30 @@ header nav.mehab-headnav a{border-radius:999px;padding:.4rem .9rem;font-size:.95
 header .mehab-head-actions{display:flex;align-items:center;gap:.5rem;flex:0 0 auto;margin-inline-start:auto}
 @media(min-width:1024px){header .mehab-head-actions{margin-inline-start:0}header .mehab-burger{display:none!important}}
 @media(max-width:480px){header .font-display{font-size:1.15rem!important}header .mehab-cta{padding-inline:10px!important;font-size:13px!important}}
+
+/* Unified service templates + pill safe band 2026-12-25 */
+body{padding-top:104px!important}
+.mehab-tabs{top:16px!important;width:calc(100vw - 20px)!important;max-width:980px!important;justify-content:flex-start!important;mask-image:none!important;-webkit-mask-image:none!important;padding:6px!important;scroll-padding-inline:16px}
+.mehab-tabs a{padding:10px 15px!important;font-size:15px!important}
+@media(min-width:1024px){body{padding-top:108px!important}.mehab-tabs{top:18px!important;justify-content:center!important}}
+.mehab-nav-active{color:#171106!important;background:linear-gradient(135deg,#b8860b,#f6d365);border-radius:999px;padding:.4rem .9rem;font-weight:800}
+.mehab-service-main>h1{max-width:18ch;margin-top:18px}
+.mehab-service-main>p:first-of-type{max-width:68ch;color:#e2d2aa}
+.mehab-back{display:inline-flex;min-height:44px;align-items:center;color:#f6d365;font-weight:800;text-decoration:none}
+.mehab-service-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:24px 0}
+.mehab-hero-cta,.mehab-hero-ghost{display:inline-flex;min-height:50px;align-items:center;border-radius:999px;padding:12px 24px;font-weight:800;text-decoration:none}
+.mehab-hero-cta{background:linear-gradient(135deg,#b8860b,#f6d365);color:#171106;box-shadow:0 14px 36px rgba(212,175,55,.28)}
+.mehab-hero-ghost{border:1px solid rgba(212,175,55,.55);color:#f6d365;background:rgba(212,175,55,.08)}
+.mehab-hero-price{color:#f6d365;font-size:1.08em;margin-top:16px}
+.mehab-service-hero-media{max-width:980px;margin:28px auto 44px;text-align:center}
+.mehab-service-hero-media img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:26px;border:1px solid rgba(212,175,55,.55);box-shadow:0 28px 64px rgba(0,0,0,.58);display:block}
+.mehab-service-hero-media figcaption{margin-top:10px;color:#e9c766}
+.mehab-unified-footer{position:relative;z-index:1;border-top:1px solid rgba(212,175,55,.4);background:rgba(10,9,7,.97);color:#f3e5c3;padding:56px 20px calc(132px + env(safe-area-inset-bottom))}
+.mehab-footer-grid{max-width:1180px;margin:auto;display:grid;gap:34px}
+@media(min-width:900px){.mehab-footer-grid{grid-template-columns:1.35fr 1fr .7fr}.mehab-unified-footer{padding-bottom:36px}}
+.mehab-footer-brand{font-family:'Lalezar',Tahoma,sans-serif;font-size:2.2rem;color:#f6d365;text-decoration:none}
+.mehab-unified-footer h2{font-size:1.55rem!important;color:#f6d365;margin:0 0 12px}
+.mehab-unified-footer ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 18px}
+.mehab-unified-footer a{color:#f3e5c3;text-decoration:none}.mehab-unified-footer a:hover{color:#f6d365}
+.mehab-copyright{max-width:1180px;margin:36px auto 0;padding-top:20px;border-top:1px solid rgba(212,175,55,.3);text-align:center;color:#cbbd94}
+#work,#pricing,#order{scroll-margin-top:190px}

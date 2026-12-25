@@ -1,6 +1,6 @@
 (function(){
  if(window.__mehabPx)return;window.__mehabPx=1;
- var homePage=(location.pathname==="/"||location.pathname==="/index.html");var pre=homePage?"":"/";var tabs=[["خانه",pre+"#top"],["خدمات",pre+"#design"],["نمونه‌کارها",pre+"#work"],["قیمت‌ها",pre+"#pricing"],["درباره مِهاب",pre+"#about"],["پرسش‌ها",pre+"#faq"],["ثبت سفارش",pre+"#order"]];
+ var homePage=(location.pathname==="/"||location.pathname==="/index.html");var tabs=homePage?[["خانه","#top"],["خدمات","#design"],["نمونه‌کارها","#work"],["قیمت‌ها","#pricing"],["درباره مِهاب","#about"],["پرسش‌ها","#faq"],["ثبت سفارش","#order"]]:[["خانه","/#top"],["خدمات","/#design"],["نمونه‌کارها","#work"],["قیمت‌ها","#pricing"],["درباره مِهاب","/#about"],["پرسش‌ها","/#faq"],["ثبت سفارش","#order"]];
  var nav=document.createElement("nav");nav.className="mehab-tabs";nav.setAttribute("aria-label","تب‌های سایت مِهاب");
  tabs.forEach(function(t){var a=document.createElement("a");a.href=t[1];a.textContent=t[0];nav.appendChild(a)});
  document.body.appendChild(nav);
@@ -22,9 +22,9 @@
      });
      if(emblem)emblem.style.transform="rotateY("+(p*720)+"deg)";
    }
-   var cur=homePage?"#top":"#design";
-   tabs.forEach(function(t){var el=document.querySelector(t[1]);if(el&&el.getBoundingClientRect().top<innerHeight*.45)cur=t[1]});
-   nav.querySelectorAll("a").forEach(function(a){a.classList.toggle("active",("#"+a.getAttribute("href").split("#")[1])===cur)});
+   var cur=homePage?"#top":"/#design";
+   tabs.forEach(function(t){if(t[1].charAt(0)!=="#")return;var el=document.querySelector(t[1]);if(el&&el.getBoundingClientRect().top<innerHeight*.45)cur=t[1]});
+   nav.querySelectorAll("a").forEach(function(a){var on=a.getAttribute("href")===cur;a.classList.toggle("active",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  }
  addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
  addEventListener("resize",update);update();
@@ -128,7 +128,7 @@ document.querySelectorAll('.mehab-order-form').forEach(function(form){form.addEv
 (function(){if(document.querySelector('.mehab-menu-panel'))return;
  var btn=document.querySelector('header button[aria-label="باز کردن منو"]');if(!btn)return;
  var panel=document.createElement('nav');panel.className='mehab-menu-panel';panel.hidden=true;panel.setAttribute('aria-label','منوی سایت مِهاب');
- [['خانه','/#top'],['خدمات','/#design'],['نمونه‌کارها','/#work'],['قیمت‌ها','/#pricing'],['درباره مِهاب','/#about'],['پرسش‌ها','/#faq'],['ثبت سفارش','/#order']].forEach(function(l){var a=document.createElement('a');a.href=l[1];a.textContent=l[0];panel.appendChild(a)});
+ [['خانه','/#top'],['خدمات','/#design'],['نمونه‌کارها','#work'],['قیمت‌ها','#pricing'],['درباره مِهاب','/#about'],['پرسش‌ها','/#faq'],['ثبت سفارش','#order']].forEach(function(l){var a=document.createElement('a');a.href=l[1];a.textContent=l[0];panel.appendChild(a)});
  document.body.appendChild(panel);
  btn.addEventListener('click',function(){panel.hidden=!panel.hidden;btn.setAttribute('aria-expanded',String(!panel.hidden))});
  panel.addEventListener('click',function(){panel.hidden=true;btn.setAttribute('aria-expanded','false')});})();
