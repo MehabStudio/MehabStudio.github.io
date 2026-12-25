@@ -208,3 +208,18 @@ body{padding-top:104px!important}
 .mehab-unified-footer a{color:#f3e5c3;text-decoration:none}.mehab-unified-footer a:hover{color:#f6d365}
 .mehab-copyright{max-width:1180px;margin:36px auto 0;padding-top:20px;border-top:1px solid rgba(212,175,55,.3);text-align:center;color:#cbbd94}
 #work,#pricing,#order{scroll-margin-top:190px}
+
+/* Senior unify + soft click sound 2026-12-25 */
+body{padding-top:0!important}
+.mehab-tabs{position:sticky!important;top:76px!important;z-index:65!important;margin:10px auto!important}
+@media(min-width:1024px){.mehab-tabs{top:82px!important}}
+header .mehab-brand{min-width:0;max-width:46vw}
+header .mehab-brand>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(1.05rem,4vw,1.5rem)!important}
+header .mehab-brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:420px){header .mehab-brand small{display:none}header .mehab-cta{font-size:12px!important;padding-inline:9px!important}}
+.mehab-price-card,#pricing .card,#pricing .mehab-card{width:100%;box-sizing:border-box}
+.mehab-price-note{color:#e2d2aa;max-width:72ch}
+.mehab-faq{margin:44px 0}.mehab-faq details{border:1px solid rgba(212,175,55,.35);border-radius:16px;padding:16px 18px;margin-top:12px;background:rgba(255,255,255,.02)}
+.mehab-sound-toggle{display:inline-grid;place-items:center;width:48px;height:48px;min-height:48px;border-radius:999px;border:1px solid rgba(212,175,55,.55);background:rgba(212,175,55,.08);color:#f6d365;font-size:20px;cursor:pointer}
+.mehab-sound-toggle[aria-pressed="false"]{opacity:.55}
+#work,#pricing,#faq,#order{scroll-margin-top:150px}
