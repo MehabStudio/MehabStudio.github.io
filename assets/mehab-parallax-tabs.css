@@ -273,7 +273,7 @@ header .mehab-head-actions{gap:.4rem!important}
 
 /* Premium brand light sweep 2026-12-25 — CSS only, no layout shift */
 header .mehab-brand>span{
-  background-image:linear-gradient(110deg,#fff8e6 0%,#f3df9d 34%,#c99b2f 46%,#fff3b3 50%,#c99b2f 54%,#f3df9d 66%,#fff8e6 100%);
+  background-image:linear-gradient(110deg,#fffdf7 0%,#fff7e3 38%,#f7e7b8 46%,#d9ad45 50%,#fff0b8 54%,#fff7e3 62%,#fffdf7 100%);
   background-size:230% 100%;
   background-position:115% 50%;
   -webkit-background-clip:text;
@@ -308,7 +308,7 @@ header .mehab-brand img[alt*="لوگوی"]{
 
 /* Premium gold headings sitewide 2026-12-25 */
 h1,h2,h3,h4{
-  background-image:linear-gradient(110deg,#fff8e6 0%,#f6e3a1 30%,#d8ae45 45%,#fff3b3 50%,#d8ae45 55%,#f6e3a1 70%,#fff8e6 100%);
+  background-image:linear-gradient(110deg,#fffdf7 0%,#fff8e8 40%,#f8e9bd 47%,#d9ad45 50%,#fff1ba 53%,#fff8e8 60%,#fffdf7 100%);
   background-size:230% 100%;
   background-position:115% 50%;
   -webkit-background-clip:text;
@@ -342,3 +342,7 @@ h1.mehab-heading-shine,h2.mehab-heading-shine,h3.mehab-heading-shine,h4.mehab-he
 #clients [role="tab"]{min-height:54px!important;font-size:1.02rem!important;padding:.8rem 1.35rem!important}
 @media(min-width:1024px){#clients .mt-8.grid>div:first-child{min-height:560px!important;aspect-ratio:auto!important}#clients .mt-8.grid>div:last-child{padding:3rem!important}}
 @media(max-width:380px){#clients .mt-8.grid>div:first-child{min-height:380px!important}#clients .mt-8.grid>div:last-child{padding:1.7rem 1.25rem 2rem!important}#clients [role="tab"]{font-size:.98rem!important;padding-inline:1.1rem!important}}
+
+/* Cream-white headings with narrow gold sweep balance 2026-12-25 */
+h1 *,h2 *,h3 *,h4 *{-webkit-text-fill-color:transparent!important;color:transparent!important}
+header .mehab-brand>span small{-webkit-text-fill-color:#c9b98d!important;color:#c9b98d!important}
