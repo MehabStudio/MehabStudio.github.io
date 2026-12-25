@@ -243,3 +243,29 @@ html{scroll-padding-top:150px}
 .mehab-gallery{align-items:start}
 .mehab-gallery figure{height:auto}
 @media(min-width:900px){#pricing .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Header brand + gold sound icon 2026-12-25 */
+header>div{gap:.45rem!important;padding-block:.55rem!important}
+header .mehab-brand{gap:.55rem!important;max-width:none!important;flex:0 1 auto!important}
+header img[alt*="لوگوی"]{width:64px!important;height:64px!important;flex:0 0 64px!important}
+header .mehab-brand>span{font-size:1.7rem!important;line-height:1!important;letter-spacing:0!important}
+header .mehab-brand small{font-size:.58rem!important;letter-spacing:.22em!important;margin-top:.18rem}
+header .mehab-head-actions{gap:.4rem!important}
+.mehab-sound-toggle{width:46px;height:46px;min-height:46px;color:#e9c766;background:radial-gradient(circle at 35% 30%,rgba(246,211,101,.18),rgba(212,175,55,.06) 62%);box-shadow:inset 0 0 0 1px rgba(246,211,101,.12)}
+.mehab-sound-toggle svg{width:23px;height:23px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mehab-sound-toggle[aria-pressed="false"]{opacity:.72;color:#b9a875}
+@media(max-width:640px){
+ header>div{padding-inline:10px!important;gap:.35rem!important}
+ header img[alt*="لوگوی"]{width:58px!important;height:58px!important;flex-basis:58px!important}
+ header .mehab-brand{gap:.45rem!important}
+ header .mehab-brand>span{font-size:1.42rem!important}
+ header .mehab-brand small{display:none!important}
+ header .mehab-burger{width:44px!important;height:44px!important}
+ .mehab-sound-toggle{width:44px;height:44px;min-height:44px}
+ header .mehab-cta{font-size:12.5px!important;padding-inline:10px!important;padding-block:.62rem!important}
+}
+@media(max-width:380px){
+ header img[alt*="لوگوی"]{width:54px!important;height:54px!important;flex-basis:54px!important}
+ header .mehab-brand>span{font-size:1.28rem!important}
+ header .mehab-cta{font-size:12px!important;padding-inline:8px!important}
+}

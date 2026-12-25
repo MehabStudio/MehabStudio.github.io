@@ -138,7 +138,7 @@ document.querySelectorAll('.mehab-order-form').forEach(function(form){form.addEv
  var KEY='mehab-sound-enabled',enabled=true;
  try{enabled=localStorage.getItem(KEY)!=='0'}catch(e){}
  var actions=document.querySelector('header .mehab-head-actions')||document.querySelector('header');
- var btn=document.createElement('button');btn.type='button';btn.className='mehab-sound-toggle';btn.setAttribute('aria-label','صدای کلیک دکمه‌ها');btn.setAttribute('aria-pressed',String(enabled));btn.title=enabled?'صدای کلیک روشن است':'صدای کلیک خاموش است';btn.textContent=enabled?'🔊':'🔇';
+ function soundIcon(on){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.6V5.4L7.2 9.5H4Z" fill="currentColor" stroke="none"/>'+(on?'<path d="M15.2 9.2a4 4 0 0 1 0 5.6M17.8 6.8a7.4 7.4 0 0 1 0 10.4"/>':'<path d="m15.5 9.5 5 5m0-5-5 5"/>')+'</svg>'}var btn=document.createElement('button');btn.type='button';btn.className='mehab-sound-toggle';btn.setAttribute('aria-label','صدای کلیک دکمه‌ها');btn.setAttribute('aria-pressed',String(enabled));btn.title=enabled?'صدای کلیک روشن است':'صدای کلیک خاموش است';btn.innerHTML=soundIcon(enabled);
  if(actions)actions.insertBefore(btn,actions.firstChild);
  var ctx=null,last=0;
  function tone(){
@@ -154,7 +154,7 @@ document.querySelectorAll('.mehab-order-form').forEach(function(form){form.addEv
    o.connect(g);o2.connect(g2);g2.connect(g);g.connect(ctx.destination);o.start(t);o2.start(t);o.stop(t+0.17);o2.stop(t+0.1);
   }catch(e){}
  }
- btn.addEventListener('click',function(){enabled=!enabled;try{localStorage.setItem(KEY,enabled?'1':'0')}catch(e){}btn.setAttribute('aria-pressed',String(enabled));btn.title=enabled?'صدای کلیک روشن است':'صدای کلیک خاموش است';btn.textContent=enabled?'🔊':'🔇';if(enabled)tone();});
+ btn.addEventListener('click',function(){enabled=!enabled;try{localStorage.setItem(KEY,enabled?'1':'0')}catch(e){}btn.setAttribute('aria-pressed',String(enabled));btn.title=enabled?'صدای کلیک روشن است':'صدای کلیک خاموش است';btn.innerHTML=soundIcon(enabled);if(enabled)tone();});
  document.addEventListener('click',function(e){
   var el=e.target.closest('button,a,[role="tab"],[role="button"],summary');
   if(!el||el===btn||el.disabled||el.getAttribute('aria-disabled')==='true')return;
