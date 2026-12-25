@@ -114,3 +114,10 @@ h1{line-height:1.5!important}
  .mehab-tabs{max-width:calc(100vw - 12px);gap:2px;padding:5px;mask-image:linear-gradient(to left,transparent 0,black 26px);-webkit-mask-image:linear-gradient(to left,transparent 0,black 26px)}
  .mehab-tabs a{font-size:14px!important;padding:9px 11px!important}
 }
+
+/* Remaining2 2026-12-25: pill stays at top, industry numeral unclipped */
+.mehab-tabs{position:absolute!important;top:12px!important}
+@media(min-width:1024px){.mehab-tabs{top:14px!important}}
+#clients .relative>span.tab-panel-enter{line-height:1.2!important;padding:0 .18em;bottom:.45rem!important;right:1rem!important;overflow:visible}
+#clients .mt-8.grid{overflow:hidden}
+#clients .mt-8.grid img{object-position:center}
