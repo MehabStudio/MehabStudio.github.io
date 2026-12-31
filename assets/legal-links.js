@@ -22,8 +22,8 @@
       footer.appendChild(nav);
     }
     var form = document.querySelector('form');
-    var buttons = form ? form.querySelectorAll('button') : [];
-    var submit = form ? (form.querySelector('button[type="submit"]') || buttons[buttons.length - 1]) : null;
+    var buttons = form ? Array.prototype.slice.call(form.querySelectorAll('button')) : [];
+    var submit = form ? (form.querySelector('button[type="submit"]') || buttons.filter(function (b) { return b.textContent.indexOf('ثبت سفارش') !== -1; })[0] || buttons[0]) : null;
     if (submit && !form.querySelector('.mehab-legal-notice')) {
       var p = document.createElement('p');
       p.className = 'mehab-legal-notice';
