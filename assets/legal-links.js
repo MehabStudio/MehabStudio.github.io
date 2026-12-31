@@ -6,7 +6,6 @@
     ['/refund/', 'لغو سفارش و بازگشت وجه']
   ];
   function add() {
-    var done = true;
     var footer = document.querySelector('footer');
     if (footer && !footer.querySelector('.mehab-legal-links')) {
       var nav = document.createElement('nav');
@@ -22,24 +21,23 @@
       });
       footer.appendChild(nav);
     }
-    if (!footer) done = false;
     var form = document.querySelector('form');
-    var submit = form ? form.querySelector('button[type="submit"]') : null;
+    var buttons = form ? form.querySelectorAll('button') : [];
+    var submit = form ? (form.querySelector('button[type="submit"]') || buttons[buttons.length - 1]) : null;
     if (submit && !form.querySelector('.mehab-legal-notice')) {
       var p = document.createElement('p');
       p.className = 'mehab-legal-notice';
-      p.style.cssText = 'margin:12px 0 0;font-size:12.5px;line-height:1.9;text-align:center;color:rgba(255,247,224,.72)';
+      p.style.cssText = 'margin:12px 0;font-size:12.5px;line-height:1.9;text-align:center;color:rgba(255,247,224,.72)';
       p.innerHTML = 'با ارسال فرم، <a href="/terms/" style="color:#d4af37">قوانین و شرایط سفارش</a> و <a href="/privacy/" style="color:#d4af37">سیاست حریم خصوصی</a> را می‌پذیرید.';
       submit.parentNode.insertBefore(p, submit);
     }
-    if (form && !submit) done = false;
-    return done;
+    return !!(footer && footer.querySelector('.mehab-legal-links') && form && form.querySelector('.mehab-legal-notice'));
   }
   function start() {
     if (add()) return;
     var observer = new MutationObserver(function () { if (add()) observer.disconnect(); });
     observer.observe(document.body, { childList: true, subtree: true });
-    setTimeout(function () { observer.disconnect(); add(); }, 15000);
+    setTimeout(function () { observer.disconnect(); add(); }, 20000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
