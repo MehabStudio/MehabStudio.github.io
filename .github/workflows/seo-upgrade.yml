@@ -1,0 +1,22 @@
+name: SEO upgrade
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/seo-upgrade.yml'
+permissions:
+  contents: write
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply SEO upgrade
+        run: |
+          python3 scripts/seo_upgrade.py
+          git checkout -- .github/workflows/seo-upgrade.yml
+          git config user.name 'Mehab SEO'
+          git config user.email 'actions@github.com'
+          git add -A
+          git commit -m 'SEO upgrade: service depth, blog, internal links, sitemap'
+          git push
