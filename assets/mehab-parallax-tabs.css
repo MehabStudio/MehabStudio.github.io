@@ -60,6 +60,28 @@ body{padding-top:82px}
 /* Defects fix 2026-12-25: visible first paint, working anchors, no overlap */
 .reveal{opacity:1!important;transform:none!important;filter:none!important}
 html{scroll-padding-top:176px}
+
+/* Desktop-mode phone + industry panel fix 2027-01-01 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#clients img{opacity:1!important;visibility:visible!important}
+.mehab-sector-bg{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;min-height:340px!important}
+@media(pointer:coarse) and (min-width:700px) and (max-width:1280px){
+ html{font-size:21px!important}
+ body{font-size:clamp(23px,2.6vw,27px)!important;line-height:1.95!important}
+ p,li,summary,label,input,textarea,select,button{font-size:clamp(22px,2.5vw,26px)!important;line-height:1.9!important}
+ h1{font-size:clamp(3.4rem,7vw,4.6rem)!important;line-height:1.35!important}
+ h2{font-size:clamp(2.9rem,6vw,3.9rem)!important;line-height:1.4!important}
+ h3{font-size:clamp(2.1rem,4.5vw,2.7rem)!important;line-height:1.45!important}
+ .text-xs,.text-sm{font-size:clamp(19px,2.2vw,22px)!important}
+ .mehab-tabs a{font-size:clamp(21px,2.4vw,24px)!important;padding:14px 22px!important}
+ #clients [class*="grid"]{grid-template-columns:1fr!important}
+ .mehab-sector-bg{min-height:420px!important}
+}
+@media(max-width:699px){
+ body{font-size:clamp(17px,4.6vw,19px)!important}
+ p,li{font-size:clamp(17px,4.5vw,19px)!important}
+ .mehab-sector-bg{min-height:300px!important}
+}
 main section[id],#mehab-gallery,#pricing,#about{scroll-margin-top:176px}
 #mehab-gallery,#mehab-static-sections{content-visibility:visible;contain-intrinsic-size:none}
 #mehab-static-sections{padding-bottom:96px}
