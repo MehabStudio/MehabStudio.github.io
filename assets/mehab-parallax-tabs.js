@@ -242,3 +242,13 @@ document.querySelectorAll('.mehab-order-form').forEach(function(form){form.addEv
   if(img.decode)img.decode().catch(function(){});
  },true)});
 })();
+
+/* Desktop-mode phone + industry panel fix 2027-01-01 */
+(function(){
+var MAP={'کلینیک':'/assets/sector-clinic-sabatlM_.jpg','رستوران':'/assets/sector-restaurant-BCeJeTPN.jpg','املاک':'/assets/sector-realestate-Bi25s2nQ.jpg','پوشاک':'/assets/sector-fashion-CQLdfMKm.jpg'};
+Object.keys(MAP).forEach(function(k){var i=new Image();i.src=MAP[k]});
+function style(){if(document.getElementById('mehab-desktop-mode'))return;var s=document.createElement('style');s.id='mehab-desktop-mode';s.textContent='@media(pointer:coarse) and (min-width:700px) and (max-width:1280px){html{font-size:21px!important}body{font-size:clamp(23px,2.6vw,27px)!important;line-height:1.95!important}p,li,summary,label,input,textarea,select,button{font-size:clamp(22px,2.5vw,26px)!important;line-height:1.9!important}h1{font-size:clamp(3.4rem,7vw,4.6rem)!important}h2{font-size:clamp(2.9rem,6vw,3.9rem)!important}h3{font-size:clamp(2.1rem,4.5vw,2.7rem)!important}.text-xs,.text-sm{font-size:clamp(19px,2.2vw,22px)!important}.mehab-tabs a{font-size:clamp(21px,2.4vw,24px)!important;padding:14px 22px!important}#clients .grid{grid-template-columns:1fr!important}}';document.head.appendChild(s)}
+function fix(){style();var sec=document.getElementById('clients');if(!sec)return;var tab=sec.querySelector('[role="tab"][aria-selected="true"]');if(!tab)return;var src=MAP[tab.textContent.trim()];if(!src)return;var box=sec.querySelector('.mt-8.grid>div:first-child')||sec.querySelector('.grid>div:first-child');if(!box)return;box.classList.add('mehab-sector-bg');if(box.dataset.mehabSector!==src){box.dataset.mehabSector=src;box.style.backgroundImage='url("'+src+'")'}var img=box.querySelector('img');if(img){if(img.getAttribute('src')!==src)img.src=src;img.loading='eager';img.style.opacity='1';img.style.visibility='visible';img.style.objectFit='cover';img.style.width='100%';img.style.height='100%'}}
+var busy=false;function run(){if(busy)return;busy=true;requestAnimationFrame(function(){try{fix()}finally{busy=false}})}
+run();setTimeout(run,300);setTimeout(run,1200);document.addEventListener('click',function(){setTimeout(run,60);setTimeout(run,350)},true);new MutationObserver(run).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-selected']});
+})();
